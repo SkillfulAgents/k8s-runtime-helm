@@ -9,7 +9,7 @@ image:
     # Auth-compiled host-app build. The Kubernetes runtime ships from v0.3.45 on;
     # auth.mode defaults to true, which requires the "-auth" image (AUTH_MODE=true
     # baked in), so this can't be left "" to track the non-auth .Chart.appVersion.
-    tag: 0.3.45-auth
+    tag: 0.7.0-auth
     pullPolicy: IfNotPresent
   agentContainer:
     repository: ghcr.io/skillfulagents/superagent-agent-container-base
