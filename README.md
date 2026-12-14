@@ -86,16 +86,17 @@ as the first admin, and add the key in the UI before starting agents.
 
 If you want the key available at first boot, provide it one of two ways:
 
-> Install from a local clone of this repo (`git clone … && cd k8s-runtime-helm`).
-> The commands below use the chart path `./k8s-runtime-helm`; an OCI-published
-> chart will come later.
+> Install from a local clone of this repo
+> (`git clone https://github.com/SkillfulAgents/k8s-runtime-helm.git && cd k8s-runtime-helm`).
+> The commands below run from inside the clone, so the chart path is `.`.
+> An OCI-published chart will come later.
 
 **Option A — let the chart create the Secret** (simplest). Pass keys via
 `secrets.env`; the chart renders a Kubernetes `Secret` and wires it into host-app
 with `envFrom`:
 
 ```sh
-helm install superagent ./k8s-runtime-helm \
+helm install superagent . \
   --namespace superagent --create-namespace \
   --set hostPublicUrl=https://superagent.example.com \
   --set storage.storageClassName=<your-rwx-class> \
@@ -112,7 +113,7 @@ kubectl create namespace superagent
 kubectl -n superagent create secret generic superagent-secrets \
   --from-literal=ANTHROPIC_API_KEY=sk-ant-...
 
-helm install superagent ./k8s-runtime-helm \
+helm install superagent . \
   -n superagent \
   --set hostPublicUrl=https://superagent.example.com \
   --set storage.storageClassName=<your-rwx-class> \
@@ -213,7 +214,8 @@ Notes:
 | `ingress.enabled` | `false` | Example Ingress; off by default. Expose host-app yourself. |
 | `ingress.className` | `""` | Your ingress controller class (alb / nginx / …). No default. |
 | `agent.resources` | `cpu: 1, memory: 2Gi` | Per-agent pod resources. |
-| `image.hostApp.tag` / `image.agentContainer.tag` | `""` | Default to chart `appVersion`. |
+| `image.hostApp.tag` | `<appVersion>-auth` | Literal pin in `values.yaml`. Bump together with `appVersion`. |
+| `image.agentContainer.tag` | `""` | Defaults to chart `appVersion`. |
 | `networkPolicy.enabled` | `true` | Confine agent ingress to host-app. |
 
 See [`values.yaml`](./values.yaml) for the full list.
